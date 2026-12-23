@@ -1,0 +1,6 @@
+{
+"FIN-01":"Invoice receipt purchase order total price tax amount calculation. Line amounts must equal quantity times price. Total must equal lines plus tax in USD.",
+"AP-02":"Duplicate invoice number supplier or identical file requires review. Block repeated posting.",
+"OPS-03":"Purchase order delivery note invoice receipt quantity supplier price mismatch or unmatched transaction requires reconciliation before posting.",
+"QA-04":"Missing fields, invalid date, uncertain extraction or vision suggestions require human review."
+}

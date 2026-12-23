@@ -1,0 +1,34 @@
+{
+  "0.zip": {
+    "url": "https://zenodo.org/records/7213544/files/1_Images.zip?download=1",
+    "sha256": "8082a080a6486c1d8bce2622d3e502128425f7422222773671b759f45eefd82a"
+  },
+  "1.zip": {
+    "url": "https://zenodo.org/records/7213544/files/2_Annotations_Json.zip?download=1",
+    "sha256": "768d8df34b02c54a57f7ba355e137eaa79fe3084d36d7a87db6d0a2d9735051d"
+  },
+  "2.pdf": {
+    "url": "https://www.lingayen.gov.ph/wp-content/uploads/Purchase-Order-Procurement-of-training-venue-including-meals-and-snacks-with-accommodation-for-the-conduct-of-Development-and-Finalization-of-Comprehensive-Barangay-Juvenile-Intervention-Program.pdf",
+    "sha256": "dd413c922b6930081986968f7ca23ea864449e0555ca1eebfdfbe816db442a4e"
+  },
+  "3.pdf": {
+    "url": "https://www.lingayen.gov.ph/wp-content/uploads/Purchase-Order-Procurement-of-meals-and-snacks-to-be-served-during-the-conduct-of-the-Family-Planning-Caravan-in-celebration-of-Family-Planning-Month.pdf",
+    "sha256": "0343f2cef4ff8f580e50c36eafbb751ac0d1444ac7deca081ff5864730b40542"
+  },
+  "4.pdf": {
+    "url": "https://www.lingayen.gov.ph/wp-content/uploads/Purchase-Order-Procurement-of-supplies-for-supplemental-feeding.pdf",
+    "sha256": "aff70103976fb1f35ecfebb31d44828193bfe93ed3665887b54231df22aa61ad"
+  },
+  "ph2.pdf": {
+    "url": "https://www.lingayen.gov.ph/wp-content/uploads/Purchase-Order-Procurement-of-meals-and-snacks-to-be-served-during-the-conduct-of-various-activities-of-LGU-Lingayen.pdf",
+    "sha256": "6dd3081b63a10984ff66d138bde741084ffff7696df5abde8674c11fcd71e266"
+  },
+  "w0.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Delivery_Note_for_Alloa_Coal_Company_Craigrie_Best_coal.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "sha256": "5c425a9fcc6ba2e835290885b4d2fec9661bad14ea6d4cad4c66ce86d1edce93"
+  },
+  "w1.jpg": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Donnerbr%C3%A4u_%28Lieferschein%29_1951-11-29_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "sha256": "20399be412c890877639685b509e3669ed88045feb0106b03943e3bd1113f3d6"
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DocuFlow AI · Verification</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#17263d;font:14px/1.5 "Segoe UI",sans-serif}aside{background:#10223b;position:fixed;inset:0 auto 0 0;width:205px;color:white;padding:28px 16px}main{margin-left:205px;padding:26px 3vw;max-width:1700px}b{font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.7px}h2{font-size:17px}small,.sub{color:#60748d;font-size:13px}button,select,input,textarea{font:inherit;border:1px solid #d6deea;background:white;color:inherit;border-radius:7px;padding:8px 12px}button,select{cursor:pointer;font-weight:600}button:hover,select:hover{border-color:#008479}button:disabled{opacity:.5}aside button{display:block;width:100%;margin-bottom:6px;color:#c3d0e0;text-align:left;background:none;border:0;padding:12px}aside button:hover,aside .on{background:#223c57;color:white}.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;margin:0 6px 45px}.brand i{background:#40dbc0;color:#10223b;padding:4px 9px;border-radius:8px;margin-right:8px}aside small{color:#8ea7c3;display:block;font-size:11px;letter-spacing:1.6px;margin:12px}aside footer{position:absolute;bottom:25px;left:28px;font-size:13px;color:#98e6dc}.primary{background:#007c70;color:white;border-color:#007c70}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.card{background:white;border:1px solid #dfe6ef;border-radius:12px;box-shadow:0 2px 3px #1c344004;overflow:hidden}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:24px 0 18px}.stats div{padding:16px 20px}.stats b{font-size:28px;display:block}.stats span{float:right;font-size:19px;color:#007c70}.drop{padding:19px 24px;border:1.5px dashed #8cb4bc;background:#effafa;margin:18px 0;cursor:pointer;border-radius:10px}.pad{padding:20px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}td,th{padding:13px 18px;border-top:1px solid #e8edf3}th{background:#f8fafc;color:#60748d;font-weight:600;font-size:12px}tr[data-id]{cursor:pointer}tr[data-id]:hover{background:#f3faf9}.pill{font-size:12px;background:#def6ed;color:#036753;padding:4px 10px;border-radius:18px;font-weight:600}.Review,.warn{background:#fff1dc;color:#944500}.warn{padding:12px;border-radius:7px;margin:12px 0}.doc{background:#e8eef5;padding:20px;align-self:start;border-radius:10px;max-height:82vh;overflow:auto}.doc img{width:100%;box-shadow:0 3px 14px #25355320}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}.edit{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{min-width:0;font-weight:600;text-transform:capitalize}label small{display:block;text-transform:none;font-weight:400;overflow-wrap:anywhere}input,textarea{display:block;width:100%;margin:4px 0;font-weight:400}textarea{font:12px monospace}details{border-top:1px solid #dde4ee;margin-top:16px;padding-top:12px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}article{padding:8px 0}#note{position:fixed;bottom:20px;right:24px;background:#162944;color:white;border-radius:8px;padding:14px;z-index:5}#note:empty{display:none}progress{accent-color:#008578;width:100px;margin-left:12px}a{color:#007c70}.icon{color:#078979;background:#e6f4f3;padding:6px;margin-right:10px;border-radius:6px;font-size:11px}@media(max-width:950px){aside{position:static;width:auto;padding:10px}aside button,.brand{display:inline-block;width:auto;margin:0}aside small,aside footer{display:none}main{margin:0}.grid,.stats{grid-template-columns:1fr 1fr}.grid{display:block}.doc{max-height:50vh}}
+</style>
+<aside><div class="brand"><i>≋</i>DocuFlow <span style="color:#52d9c4">AI</span></div><small>WORKSPACE</small><button onclick="go(0)">▤　 Documents</button><button onclick="go(1)">◎　 Review queue</button><button onclick="go(2)">▥　 Evaluation</button><footer id="mode"></footer></aside>
+<main id="root"></main><input type=file multiple hidden style="display:none" id="files" accept=".pdf,.jpg,.jpeg,.png"><div id="note" role=status></div>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),pct=v=>(100*v).toFixed(1)+'%',currency=v=>v==null?'—':v.toFixed(2)
+let rows=[],results,real,business,extended,view=0,timer
+function toast(s,hold=false){clearTimeout(timer);$('note').textContent=s;if(!hold)timer=setTimeout(()=>toastClear(),4500)}
+function toastClear(){$('note').textContent=''}
+async function api(url,body){let r=await fetch(url,{headers:{'X-Session':'__TOKEN__'},method:body?'POST':'GET',body});if(!r.ok)throw Error((await r.json()).detail||'Request failed');return url.endsWith('csv')?r.text():r.json()}
+window.onunhandledrejection=e=>toast(e.reason.message)
+async function load(){let d=await api('/docs');rows=d.rows;results=d.results;real=d.real;business=d.business;extended=d.extended;$('mode').textContent=d.vision?'●  Cloud fallback on':'●  Offline · CPU'}
+function go(n){view=n;window.scrollTo(0,0);document.querySelectorAll('aside button').forEach((b,i)=>b.className=i===n?'on':'');if(n===2)return metrics()
+let q=rows.filter(d=>d.status==='Review'),list=n?q:rows
+$('root').innerHTML=`<div class=bar><div><h1>${n?'Review queue':'Documents'}</h1><p class=sub>${n?'Resolve discrepancies and confirm source values.':'Procurement workspace  /  Verification overview'}</p></div><div>${rows.length?'':'<button onclick="demo()">Load synthetic demo</button>'} <select aria-label="Export" onchange="download(this.value);this.selectedIndex=0"><option>↓ Export</option><option value="csv">Validated CSV</option><option value="json">Validated JSON</option><option value="report">Verification report</option></select></div></div>
+<div class=stats>${['Documents','Cleared','Needs review','Order references'].map((k,i)=>`<div class=card><span>${['▤','✓','◎','⛓'][i]}</span><small>${k}</small><b>${[rows.length,rows.length-q.length,q.length,new Set(rows.map(d=>d.fields.po).filter(Boolean)).size][i]}</b></div>`).join('')}</div>
+${n?'':'<div class="drop bar" id="drop" onclick="$(\'files\').click()"><div><b>Drop documents here</b><p class=sub>PDF up to 6 MB · 4 pages · JPEG or PNG up to 18 MB</p></div><button class=primary>＋ Upload files</button></div>'}
+<section class=card><div class="pad bar"><h2>${n?'Awaiting review':'Recent documents'}</h2><small>${list.length} files</small></div><div class=scroll><table><tr><th>File</th><th>Supplier</th><th>Order</th><th>Total</th><th>Extraction</th><th>Status</th></tr>${[...list].reverse().map(d=>`<tr data-id=${d.id} onclick="detail(${d.id})"><td><span class=icon>${esc(d.name.split('.').pop().toUpperCase().slice(0,4))}</span><b>${esc(d.name)}</b></td><td>${esc(d.fields.supplier)}</td><td>${esc(d.fields.po)}</td><td>${currency(d.fields.total)}</td><td>${esc(d.method)}</td><td><span class="pill ${d.status}">● ${d.status}</span>　›</td></tr>`).join('')}</table></div>${list.length?'':'<p class="pad sub">No documents here yet.</p>'}</section>`
+if(!n){$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();upload([...e.dataTransfer.files])}}}
+async function demo(){document.querySelector("select").disabled=true;toast('Processing two synthetic orders…',true);await api('/demo','1');await load();go(0);toast('8 synthetic documents processed')}
+$('files').onchange=e=>{upload([...e.target.files]);e.target.value=''}
+async function upload(fs){document.querySelector("select").disabled=true;let errors=[];for(let f of fs){toast('Processing '+f.name,true);try{await api('/upload?name='+encodeURIComponent(f.name),f)}catch(e){errors.push(f.name+' · '+e.message)}}await load();go(0);toast(errors.join(' / ')||'Processing complete')}
+async function download(fmt){if(!fmt)return;let v=await api('/export/'+fmt),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fmt==='csv'?v:JSON.stringify(v,null,2)]));a.download='docuflow-'+fmt+(fmt==='csv'?'.csv':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function detail(id){
+let d=rows[id-1],f=d.fields,imgs=await api('/preview/'+id);window.scrollTo(0,0)
+$('root').innerHTML=`<div class=bar><button onclick="go(view)">‹ Back</button><h2>${esc(d.name)}</h2><span class="pill ${d.status}">${d.status}</span></div>
+<div class=grid><div><div class=doc>${imgs.map(x=>'<img alt="Source page" src="data:image/jpeg;base64,'+x+'">').join('')}</div><div class="card pad scroll"><h2>Order comparison</h2><table><tr><th>File</th><th>Quantities</th><th>Total</th></tr>${[id,...d.links].map(i=>{let r=rows[i-1];return `<tr data-id=${i} onclick="detail(${i})"><td>${esc(r.name)}</td><td>${esc(r.fields.items.map(x=>x.item+' × '+x.qty).join(', '))}</td><td>${currency(r.fields.total)}</td></tr>`}).join('')}</table></div></div>
+<div class="card pad"><div class=bar><h2>Extracted fields</h2><small>${esc(d.method)} · ${pct(d.coverage)} coverage</small></div>
+${Object.values(d.issues).map(v=>'<div class=warn>⚠ '+esc(v.reason)+' · '+v.policy+'</div>').join('')}
+<div class=edit>${Object.keys(f).filter(k=>k!=='items').map(k=>`<label>${k}<input id="f${k}" value="${esc(f[k])}"><small>${esc(d.evidence[k]||'No evidence')}</small></label>`).join('')}</div>
+<label>Line items<textarea rows=4 id=fitems>${esc('[\n'+f.items.map(x=>JSON.stringify(x)).join(',\n')+'\n]')}</textarea><small>${esc(d.evidence.items)}</small></label><br><button class=primary onclick="save(${id})">Save &amp; approve</button> <small>Subject to recheck</small>
+<details open><summary>Verification &amp; policies</summary><article>${esc(d.report)}</article>${Object.entries(d.policies).map(([k,v])=>'<p class=sub>'+k+' · '+esc(v)+'</p>').join('')}</details>
+<details><summary>Agent history · ${d.ms} ms</summary>${d.trace.map(t=>'<article>'+esc(t)+'</article>').join('')}</details><details><summary>Source text</summary><pre style="white-space:pre-wrap">${esc(d.text)}</pre></details></div></div>`}
+async function save(id){let d=rows[id-1],f={};for(let k in d.fields){let v=$('f'+k).value.trim();f[k]=k==='items'?JSON.parse(v):v||null}
+let state=await api('/review/'+id+'?revision='+d.revision,JSON.stringify(f));await load();await detail(id);toast(state==='Review'?'Saved · unresolved issues block approval':'Approved and rechecked')}
+function extendedResults(){
+ if(!extended?.after?.['simplified check / Invoice'])return ''
+ const rows=[
+ ['simplified check / Invoice','Portuguese invoices · separate check'],
+ ['stamped / Delivery Note','Stamped delivery notes · synthetic'],
+ ['classification / Delivery Note','Delivery notes · synthetic'],
+ ['stamped / Invoice','Stamped invoices · synthetic'],
+ ['stamped / Purchase Order','Stamped orders · synthetic']
+ ]
+ function value(g,k){
+ const field=g.fields[k]
+ return field ? field.correct+' / '+field.labeled : '—'
+ }
+ return `<h2>Invoice and delivery-note checks</h2><p class=sub>One local OCR pass · Correct values / labeled values · A dash means unscored</p><br>
+ <section class="card scroll"><table><tr><th>Sample</th><th>Class before → after</th><th>Supplier</th><th>VAT or tax</th><th>Field F1</th></tr>
+ ${rows.map(([key,label])=>{const a=extended.before[key], b=extended.after[key]; return `<tr><td>${label}</td><td>${a.classified} → ${b.classified} / ${b.documents}</td><td>${value(b,'supplier')}</td><td>${value(b,'tax')}</td><td>${b.micro?pct(b.micro.f1):'—'}</td></tr>`}).join('')}</table></section>
+ <p class="pad sub">Hyperbots · CC BY 4.0 · Synthetic delivery notes. On the stamped development sample, note numbers matched on ${value(extended.after['stamped / Delivery Note'],'number')}, order references on ${value(extended.after['stamped / Delivery Note'],'po')} and dates on ${value(extended.after['stamped / Delivery Note'],'date')}. The second sample has class labels only.</p>`
+}
+
+function businessResults(){
+ if(!real.supplier_check || !business || !Object.keys(business).length)return ''
+ const a=real.supplier_check.prior.all, b=real.supplier_check.updated.all
+ return `<section class="card pad"><div class=bar><h2>Supplier precision · ${b.labeled} separate scans</h2><b>${pct(a.precision)} → ${pct(b.precision)}</b></div>
+ <p class=sub>${b.correct} correct of ${b.predicted} supplier predictions. Recall moved from ${pct(a.recall)} to ${pct(b.recall)}.</p></section><br>
+ <h2>Business documents · Offline agent</h2>
+ <p class=sub>Exploratory sample · Invoices, municipal orders and historical delivery notes</p><br>
+ <section class="card scroll"><table><tr><th>Type</th><th>Classified correctly</th><th>Supplier correct</th><th>VAT correct</th><th>Fields correct</th><th>Review</th></tr>
+ ${Object.entries(business).map(([name,g])=>`<tr><td>${esc(name)}</td><td>${g.classified} / ${g.documents}</td><td>${g.fields.supplier.correct} / ${g.fields.supplier.labeled}</td><td>${g.fields.tax ? g.fields.tax.correct+' / '+g.fields.tax.labeled : '—'}</td><td>${g.micro.correct} / ${g.micro.labeled}</td><td>${g.review} / ${g.documents}</td></tr>`).join('')}</table></section><br>`
+}
+
+function receiptResults(){
+ const summary = real.pooled
+ const records = ['sroie','cord'].flatMap(k=>{
+  const data = real[k], title=k==='sroie'?'SROIE':'CORD v2'
+  return Object.keys(data.updated.fields).map(key=>{
+   const a=data.original.fields[key], b=data.updated.fields[key]
+   return `<tr><td><b>${title}</b></td><td>${key}</td><td>${a.correct} / ${a.labeled}</td><td>${b.correct} / ${b.labeled}</td><td>${pct(a.f1)} → <b>${pct(b.f1)}</b></td></tr>`
+  })
+ })
+ return `<h2>Real receipts · ${real.sroie.documents+real.cord.documents} regression cases</h2>
+ <p class=sub>One OCR pass · Original label parser vs current parser · Shared intake limits</p>
+ <div class=stats>${[['Original F1',pct(summary.original.f1)],['Updated F1',pct(summary.updated.f1)],['Updated precision',pct(summary.updated.precision)],['Updated recall',pct(summary.updated.recall)]].map(([label,v])=>`<div class=card><small>${label}</small><b>${v}</b></div>`).join('')}</div>
+ <section class="card scroll"><table><tr><th>Dataset</th><th>Field</th><th>Original correct</th><th>Updated correct</th><th>Field F1</th></tr>${records.join('')}</table></section>
+ <p class="pad sub">${real.sroie.no_text+real.cord.no_text} case(s) without text. Missing values count as misses. These scores cover extraction only.</p>`
+}
+
+function metrics(){let labels=['Documents','Classification accuracy','Field precision','Field recall','Field F1','Character error rate','Exact matching','Issue precision','Issue recall','End-to-end success','Human review rate','Mean latency (ms)','Estimated API cost (USD)']
+$('root').innerHTML=`<h1>Evaluation</h1><br>${extendedResults()}${businessResults()}${receiptResults()}<h2>Synthetic benchmark</h2><p class=sub>14 transactions · 58 documents · Offline CPU</p><br><section class="card scroll"><table><tr><th>Metric</th><th>Agent workflow</th><th>OCR only</th></tr>${Object.keys(results.agent).map((k,i)=>'<tr><td>'+labels[i]+'</td>'+['agent','ocr'].map(m=>{let v=results[m][k];return '<td>'+(i>0&&i<11?pct(v)+' <progress max=1 value="'+v+'"></progress>':v)+'</td>'}).join('')+'</tr>').join('')}</table></section><p class="pad sub">CER covers raster inputs for the agent and all pages for OCR only. Vision API was not evaluated.</p>`}
+load().then(()=>go(0))
+</script></html>

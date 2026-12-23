@@ -1,0 +1,275 @@
+{
+  "split": "regression",
+  "api_usd": 0,
+  "protocol": "single OCR pass, paired parsers, labeled slots only",
+  "sroie": {
+    "documents": 90,
+    "unique_images": 90,
+    "also_in_development": 0,
+    "input_or_ocr_errors": 0,
+    "no_text": 0,
+    "unique_vendors": 53,
+    "rows_from_development_vendors": 7,
+    "original": {
+      "fields": {
+        "supplier": {
+          "labeled": 90,
+          "predicted": 0,
+          "correct": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "predictions_without_label": 0
+        },
+        "date": {
+          "labeled": 90,
+          "predicted": 1,
+          "correct": 1,
+          "precision": 1.0,
+          "recall": 0.011111111111111112,
+          "f1": 0.02197802197802198,
+          "predictions_without_label": 0
+        },
+        "total": {
+          "labeled": 90,
+          "predicted": 9,
+          "correct": 8,
+          "precision": 0.8888888888888888,
+          "recall": 0.08888888888888889,
+          "f1": 0.16161616161616163,
+          "predictions_without_label": 0
+        }
+      },
+      "micro": {
+        "labeled": 270,
+        "predicted": 10,
+        "correct": 9,
+        "precision": 0.9,
+        "recall": 0.03333333333333333,
+        "f1": 0.06428571428571428
+      }
+    },
+    "updated": {
+      "fields": {
+        "supplier": {
+          "labeled": 90,
+          "predicted": 61,
+          "correct": 56,
+          "precision": 0.9180327868852459,
+          "recall": 0.6222222222222222,
+          "f1": 0.7417218543046358,
+          "predictions_without_label": 0
+        },
+        "date": {
+          "labeled": 90,
+          "predicted": 86,
+          "correct": 83,
+          "precision": 0.9651162790697675,
+          "recall": 0.9222222222222223,
+          "f1": 0.9431818181818182,
+          "predictions_without_label": 0
+        },
+        "total": {
+          "labeled": 90,
+          "predicted": 55,
+          "correct": 51,
+          "precision": 0.9272727272727272,
+          "recall": 0.5666666666666667,
+          "f1": 0.7034482758620689,
+          "predictions_without_label": 0
+        }
+      },
+      "micro": {
+        "labeled": 270,
+        "predicted": 202,
+        "correct": 190,
+        "precision": 0.9405940594059405,
+        "recall": 0.7037037037037037,
+        "f1": 0.8050847457627118
+      }
+    },
+    "unseen_vendor_micro": {
+      "original": {
+        "labeled": 249,
+        "predicted": 10,
+        "correct": 9,
+        "precision": 0.9,
+        "recall": 0.03614457831325301,
+        "f1": 0.0694980694980695
+      },
+      "updated": {
+        "labeled": 249,
+        "predicted": 182,
+        "correct": 170,
+        "precision": 0.9340659340659341,
+        "recall": 0.6827309236947792,
+        "f1": 0.7888631090487239
+      }
+    },
+    "paired_gains": 181,
+    "paired_losses": 0
+  },
+  "cord": {
+    "documents": 90,
+    "unique_images": 90,
+    "also_in_development": 0,
+    "input_or_ocr_errors": 0,
+    "no_text": 1,
+    "original": {
+      "fields": {
+        "total": {
+          "labeled": 86,
+          "predicted": 30,
+          "correct": 26,
+          "precision": 0.8666666666666667,
+          "recall": 0.3023255813953488,
+          "f1": 0.4482758620689655,
+          "predictions_without_label": 0
+        },
+        "tax": {
+          "labeled": 39,
+          "predicted": 6,
+          "correct": 6,
+          "precision": 1.0,
+          "recall": 0.15384615384615385,
+          "f1": 0.26666666666666666,
+          "predictions_without_label": 0
+        }
+      },
+      "micro": {
+        "labeled": 125,
+        "predicted": 36,
+        "correct": 32,
+        "precision": 0.8888888888888888,
+        "recall": 0.256,
+        "f1": 0.39751552795031053
+      }
+    },
+    "updated": {
+      "fields": {
+        "total": {
+          "labeled": 86,
+          "predicted": 57,
+          "correct": 51,
+          "precision": 0.8947368421052632,
+          "recall": 0.5930232558139535,
+          "f1": 0.7132867132867133,
+          "predictions_without_label": 1
+        },
+        "tax": {
+          "labeled": 39,
+          "predicted": 18,
+          "correct": 17,
+          "precision": 0.9444444444444444,
+          "recall": 0.4358974358974359,
+          "f1": 0.5964912280701754,
+          "predictions_without_label": 0
+        }
+      },
+      "micro": {
+        "labeled": 125,
+        "predicted": 75,
+        "correct": 68,
+        "precision": 0.9066666666666666,
+        "recall": 0.544,
+        "f1": 0.68
+      }
+    },
+    "paired_gains": 36,
+    "paired_losses": 0
+  },
+  "pooled": {
+    "original": {
+      "labeled": 395,
+      "predicted": 46,
+      "correct": 41,
+      "precision": 0.8913043478260869,
+      "recall": 0.10379746835443038,
+      "f1": 0.18594104308390022
+    },
+    "updated": {
+      "labeled": 395,
+      "predicted": 277,
+      "correct": 258,
+      "precision": 0.9314079422382672,
+      "recall": 0.6531645569620254,
+      "f1": 0.7678571428571429
+    }
+  },
+  "supplier_development": {
+    "prior": {
+      "all": {
+        "labeled": 40,
+        "predicted": 31,
+        "correct": 23,
+        "precision": 0.7419354838709677,
+        "recall": 0.575,
+        "f1": 0.647887323943662
+      },
+      "unseen_vendor": {
+        "labeled": 20,
+        "predicted": 18,
+        "correct": 11,
+        "precision": 0.6111111111111112,
+        "recall": 0.55,
+        "f1": 0.5789473684210527
+      }
+    },
+    "updated": {
+      "all": {
+        "labeled": 40,
+        "predicted": 29,
+        "correct": 26,
+        "precision": 0.896551724137931,
+        "recall": 0.65,
+        "f1": 0.7536231884057971
+      },
+      "unseen_vendor": {
+        "labeled": 20,
+        "predicted": 14,
+        "correct": 12,
+        "precision": 0.8571428571428571,
+        "recall": 0.6,
+        "f1": 0.7058823529411765
+      }
+    }
+  },
+  "supplier_check": {
+    "prior": {
+      "all": {
+        "labeled": 40,
+        "predicted": 34,
+        "correct": 19,
+        "precision": 0.5588235294117647,
+        "recall": 0.475,
+        "f1": 0.5135135135135135
+      },
+      "unseen_vendor": {
+        "labeled": 17,
+        "predicted": 17,
+        "correct": 7,
+        "precision": 0.4117647058823529,
+        "recall": 0.4117647058823529,
+        "f1": 0.4117647058823529
+      }
+    },
+    "updated": {
+      "all": {
+        "labeled": 40,
+        "predicted": 28,
+        "correct": 25,
+        "precision": 0.8928571428571429,
+        "recall": 0.625,
+        "f1": 0.7352941176470589
+      },
+      "unseen_vendor": {
+        "labeled": 17,
+        "predicted": 9,
+        "correct": 7,
+        "precision": 0.7777777777777778,
+        "recall": 0.4117647058823529,
+        "f1": 0.5384615384615384
+      }
+    }
+  }
+}

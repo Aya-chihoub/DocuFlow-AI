@@ -1,0 +1,119 @@
+{
+  "Delivery Note": {
+    "documents": 2,
+    "classified": 2,
+    "review": 2,
+    "fields": {
+      "supplier": {
+        "labeled": 2,
+        "predicted": 1,
+        "correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "date": {
+        "labeled": 2,
+        "predicted": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "micro": {
+      "labeled": 4,
+      "predicted": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "Purchase Order": {
+    "documents": 4,
+    "classified": 4,
+    "review": 4,
+    "fields": {
+      "supplier": {
+        "labeled": 4,
+        "predicted": 3,
+        "correct": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285714
+      },
+      "date": {
+        "labeled": 4,
+        "predicted": 4,
+        "correct": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "total": {
+        "labeled": 4,
+        "predicted": 4,
+        "correct": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "micro": {
+      "labeled": 12,
+      "predicted": 11,
+      "correct": 10,
+      "precision": 0.9090909090909091,
+      "recall": 0.8333333333333334,
+      "f1": 0.8695652173913043
+    }
+  },
+  "Invoice": {
+    "documents": 8,
+    "classified": 4,
+    "review": 8,
+    "fields": {
+      "supplier": {
+        "labeled": 8,
+        "predicted": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "date": {
+        "labeled": 8,
+        "predicted": 8,
+        "correct": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "total": {
+        "labeled": 8,
+        "predicted": 6,
+        "correct": 6,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      "tax": {
+        "labeled": 8,
+        "predicted": 0,
+        "correct": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "micro": {
+      "labeled": 32,
+      "predicted": 14,
+      "correct": 14,
+      "precision": 1.0,
+      "recall": 0.4375,
+      "f1": 0.6086956521739131
+    }
+  }
+}

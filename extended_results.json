@@ -1,0 +1,519 @@
+{
+  "before": {
+    "simplified development / Invoice": {
+      "documents": 16,
+      "classified": 15,
+      "predicted": {
+        "Invoice": 15,
+        "Unknown": 1
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 16,
+          "predicted": 4,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "tax": {
+          "labeled": 16,
+          "predicted": 1,
+          "correct": 1,
+          "precision": 1.0,
+          "recall": 0.0625,
+          "f1": 0.11764705882352941
+        },
+        "total": {
+          "labeled": 16,
+          "predicted": 11,
+          "correct": 11,
+          "precision": 1.0,
+          "recall": 0.6875,
+          "f1": 0.8148148148148148
+        },
+        "date": {
+          "labeled": 16,
+          "predicted": 14,
+          "correct": 14,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333333333333333
+        }
+      },
+      "micro": {
+        "labeled": 64,
+        "predicted": 30,
+        "correct": 26,
+        "precision": 0.8666666666666667,
+        "recall": 0.40625,
+        "f1": 0.5531914893617021
+      }
+    },
+    "simplified check / Invoice": {
+      "documents": 16,
+      "classified": 13,
+      "predicted": {
+        "Invoice": 13,
+        "Unknown": 3
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 15,
+          "predicted": 4,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "tax": {
+          "labeled": 16,
+          "predicted": 0,
+          "correct": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "total": {
+          "labeled": 16,
+          "predicted": 10,
+          "correct": 7,
+          "precision": 0.7,
+          "recall": 0.4375,
+          "f1": 0.5384615384615384
+        },
+        "date": {
+          "labeled": 16,
+          "predicted": 15,
+          "correct": 14,
+          "precision": 0.9333333333333333,
+          "recall": 0.875,
+          "f1": 0.9032258064516129
+        }
+      },
+      "micro": {
+        "labeled": 63,
+        "predicted": 29,
+        "correct": 21,
+        "precision": 0.7241379310344828,
+        "recall": 0.3333333333333333,
+        "f1": 0.45652173913043476
+      }
+    },
+    "stamped / Invoice": {
+      "documents": 16,
+      "classified": 16,
+      "predicted": {
+        "Invoice": 16
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 16,
+          "predicted": 13,
+          "correct": 5,
+          "precision": 0.38461538461538464,
+          "recall": 0.3125,
+          "f1": 0.3448275862068966
+        },
+        "tax": {
+          "labeled": 16,
+          "predicted": 8,
+          "correct": 8,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "total": {
+          "labeled": 16,
+          "predicted": 9,
+          "correct": 9,
+          "precision": 1.0,
+          "recall": 0.5625,
+          "f1": 0.72
+        }
+      },
+      "micro": {
+        "labeled": 48,
+        "predicted": 30,
+        "correct": 22,
+        "precision": 0.7333333333333333,
+        "recall": 0.4583333333333333,
+        "f1": 0.5641025641025641
+      }
+    },
+    "stamped / Purchase Order": {
+      "documents": 7,
+      "classified": 2,
+      "predicted": {
+        "Purchase Order": 2,
+        "Receipt": 4,
+        "Unknown": 1
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 7,
+          "predicted": 2,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "tax": {
+          "labeled": 7,
+          "predicted": 4,
+          "correct": 4,
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "f1": 0.7272727272727273
+        },
+        "total": {
+          "labeled": 7,
+          "predicted": 5,
+          "correct": 5,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333334
+        }
+      },
+      "micro": {
+        "labeled": 21,
+        "predicted": 11,
+        "correct": 9,
+        "precision": 0.8181818181818182,
+        "recall": 0.42857142857142855,
+        "f1": 0.5625
+      }
+    },
+    "stamped / Delivery Note": {
+      "documents": 7,
+      "classified": 7,
+      "predicted": {
+        "Delivery Note": 7
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 7,
+          "predicted": 4,
+          "correct": 2,
+          "precision": 0.5,
+          "recall": 0.2857142857142857,
+          "f1": 0.36363636363636365
+        },
+        "number": {
+          "labeled": 7,
+          "predicted": 0,
+          "correct": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "po": {
+          "labeled": 7,
+          "predicted": 0,
+          "correct": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "date": {
+          "labeled": 7,
+          "predicted": 7,
+          "correct": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "micro": {
+        "labeled": 28,
+        "predicted": 11,
+        "correct": 9,
+        "precision": 0.8181818181818182,
+        "recall": 0.32142857142857145,
+        "f1": 0.46153846153846156
+      }
+    },
+    "classification / Invoice": {
+      "documents": 8,
+      "classified": 8,
+      "predicted": {
+        "Invoice": 8
+      },
+      "fields": {}
+    },
+    "classification / Purchase Order": {
+      "documents": 8,
+      "classified": 0,
+      "predicted": {
+        "Receipt": 6,
+        "Unknown": 2
+      },
+      "fields": {}
+    },
+    "classification / Delivery Note": {
+      "documents": 8,
+      "classified": 8,
+      "predicted": {
+        "Delivery Note": 8
+      },
+      "fields": {}
+    }
+  },
+  "after": {
+    "simplified development / Invoice": {
+      "documents": 16,
+      "classified": 16,
+      "predicted": {
+        "Invoice": 16
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 16,
+          "predicted": 15,
+          "correct": 8,
+          "precision": 0.5333333333333333,
+          "recall": 0.5,
+          "f1": 0.5161290322580645
+        },
+        "tax": {
+          "labeled": 16,
+          "predicted": 9,
+          "correct": 6,
+          "precision": 0.6666666666666666,
+          "recall": 0.375,
+          "f1": 0.48
+        },
+        "total": {
+          "labeled": 16,
+          "predicted": 11,
+          "correct": 11,
+          "precision": 1.0,
+          "recall": 0.6875,
+          "f1": 0.8148148148148148
+        },
+        "date": {
+          "labeled": 16,
+          "predicted": 14,
+          "correct": 14,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333333333333333
+        }
+      },
+      "micro": {
+        "labeled": 64,
+        "predicted": 49,
+        "correct": 39,
+        "precision": 0.7959183673469388,
+        "recall": 0.609375,
+        "f1": 0.6902654867256637
+      }
+    },
+    "simplified check / Invoice": {
+      "documents": 16,
+      "classified": 14,
+      "predicted": {
+        "Invoice": 14,
+        "Unknown": 2
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 15,
+          "predicted": 8,
+          "correct": 3,
+          "precision": 0.375,
+          "recall": 0.2,
+          "f1": 0.2608695652173913
+        },
+        "tax": {
+          "labeled": 16,
+          "predicted": 3,
+          "correct": 3,
+          "precision": 1.0,
+          "recall": 0.1875,
+          "f1": 0.3157894736842105
+        },
+        "total": {
+          "labeled": 16,
+          "predicted": 10,
+          "correct": 7,
+          "precision": 0.7,
+          "recall": 0.4375,
+          "f1": 0.5384615384615384
+        },
+        "date": {
+          "labeled": 16,
+          "predicted": 15,
+          "correct": 14,
+          "precision": 0.9333333333333333,
+          "recall": 0.875,
+          "f1": 0.9032258064516129
+        }
+      },
+      "micro": {
+        "labeled": 63,
+        "predicted": 36,
+        "correct": 27,
+        "precision": 0.75,
+        "recall": 0.42857142857142855,
+        "f1": 0.5454545454545454
+      }
+    },
+    "stamped / Invoice": {
+      "documents": 16,
+      "classified": 16,
+      "predicted": {
+        "Invoice": 16
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 16,
+          "predicted": 14,
+          "correct": 14,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333333333333333
+        },
+        "tax": {
+          "labeled": 16,
+          "predicted": 8,
+          "correct": 8,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "total": {
+          "labeled": 16,
+          "predicted": 9,
+          "correct": 9,
+          "precision": 1.0,
+          "recall": 0.5625,
+          "f1": 0.72
+        }
+      },
+      "micro": {
+        "labeled": 48,
+        "predicted": 31,
+        "correct": 31,
+        "precision": 1.0,
+        "recall": 0.6458333333333334,
+        "f1": 0.7848101265822784
+      }
+    },
+    "stamped / Purchase Order": {
+      "documents": 7,
+      "classified": 5,
+      "predicted": {
+        "Purchase Order": 5,
+        "Receipt": 2
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 7,
+          "predicted": 2,
+          "correct": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "tax": {
+          "labeled": 7,
+          "predicted": 4,
+          "correct": 4,
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "f1": 0.7272727272727273
+        },
+        "total": {
+          "labeled": 7,
+          "predicted": 5,
+          "correct": 5,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333334
+        }
+      },
+      "micro": {
+        "labeled": 21,
+        "predicted": 11,
+        "correct": 9,
+        "precision": 0.8181818181818182,
+        "recall": 0.42857142857142855,
+        "f1": 0.5625
+      }
+    },
+    "stamped / Delivery Note": {
+      "documents": 7,
+      "classified": 7,
+      "predicted": {
+        "Delivery Note": 7
+      },
+      "fields": {
+        "supplier": {
+          "labeled": 7,
+          "predicted": 7,
+          "correct": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "number": {
+          "labeled": 7,
+          "predicted": 7,
+          "correct": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "po": {
+          "labeled": 7,
+          "predicted": 7,
+          "correct": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "date": {
+          "labeled": 7,
+          "predicted": 7,
+          "correct": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "micro": {
+        "labeled": 28,
+        "predicted": 28,
+        "correct": 28,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "classification / Invoice": {
+      "documents": 8,
+      "classified": 8,
+      "predicted": {
+        "Invoice": 8
+      },
+      "fields": {}
+    },
+    "classification / Purchase Order": {
+      "documents": 8,
+      "classified": 8,
+      "predicted": {
+        "Purchase Order": 8
+      },
+      "fields": {}
+    },
+    "classification / Delivery Note": {
+      "documents": 8,
+      "classified": 8,
+      "predicted": {
+        "Delivery Note": 8
+      },
+      "fields": {}
+    }
+  }
+}

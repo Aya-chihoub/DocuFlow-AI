@@ -1,0 +1,15 @@
+*
+!app.py
+!engine.py
+!verify.py
+!fixtures.py
+!index.html
+!policies.json
+!results.json
+!requirements.txt
+
+!receipt_layout.py
+!real_results.json
+!business_results.json
+!extended_results.json
+!invoice_layout.py

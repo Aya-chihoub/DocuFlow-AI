@@ -1,0 +1,7 @@
+services:
+  docuflow:
+    build: .
+    ports: ["127.0.0.1:8876:8876"]
+    volumes: ["archive:/app/state"]
+volumes:
+  archive: {}
