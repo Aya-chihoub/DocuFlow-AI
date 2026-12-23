@@ -1,5 +1,6 @@
-import engine
 import pytest
+
+import engine
 from real_benchmark import metrics, normalize, selected
 from verify import verify
 
@@ -79,7 +80,14 @@ def test_review_on_inference():
         "Tax:0.00",
         "Total:4.00",
     )
-    d = dict(id=1, fields=f, evidence=e, assisted=False, history=[], digest="test")
+    d = {
+        "id": 1,
+        "fields": f,
+        "evidence": e,
+        "assisted": False,
+        "history": [],
+        "digest": "test",
+    }
     verify([d])
     assert set(d["issues"]) == {"layout"}
     d["approved"] = True

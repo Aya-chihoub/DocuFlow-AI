@@ -1,9 +1,10 @@
 import json
 
-import app
 import pytest
-from engine import Fields, process
 from fastapi.testclient import TestClient
+
+import app
+from engine import Fields, process
 from fixtures import SAMPLES, generate
 from verify import retrieve, verify
 

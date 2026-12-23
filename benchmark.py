@@ -2,9 +2,10 @@ import json
 import os
 import time
 
+from rapidfuzz.distance import Levenshtein
+
 from engine import process
 from fixtures import ROOT, SAMPLES, generate
-from rapidfuzz.distance import Levenshtein
 from verify import verify
 
 
@@ -55,21 +56,21 @@ def measure(truth, docs):
             errors += Levenshtein.distance(flat(t["text"]), flat(d["text"]))
             chars += len(flat(t["text"]))
     n = len(docs)
-    return dict(
-        documents=n,
-        classification=correct / n,
-        precision=tp / max(pred, 1),
-        recall=tp / actual,
-        f1=2 * tp / (pred + actual),
-        cer=errors / max(chars, 1),
-        matching=match / n,
-        issue_precision=dp / max(det, 1),
-        issue_recall=dp / positive,
-        success=success / n,
-        review=review / n,
-        mean_ms=round((sum(d["ms"] for d in docs) + extra) / n, 1),
-        api_usd=0,
-    )
+    return {
+        "documents": n,
+        "classification": correct / n,
+        "precision": tp / max(pred, 1),
+        "recall": tp / actual,
+        "f1": 2 * tp / (pred + actual),
+        "cer": errors / max(chars, 1),
+        "matching": match / n,
+        "issue_precision": dp / max(det, 1),
+        "issue_recall": dp / positive,
+        "success": success / n,
+        "review": review / n,
+        "mean_ms": round((sum(d["ms"] for d in docs) + extra) / n, 1),
+        "api_usd": 0,
+    }
 
 
 def run(cache=False):

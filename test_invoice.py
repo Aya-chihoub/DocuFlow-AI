@@ -1,4 +1,5 @@
 import pytest
+
 from engine import parse
 from verify import verify
 
@@ -25,7 +26,14 @@ def test_portuguese_title_and_summary():
     )
     assert "6%" in e["tax"] and "23%" in e["tax"]
     assert f["number"] == "FT A/12345"
-    d = dict(id=1, digest="test", fields=f, evidence=e, assisted=False, history=[])
+    d = {
+        "id": 1,
+        "digest": "test",
+        "fields": f,
+        "evidence": e,
+        "assisted": False,
+        "history": [],
+    }
     verify([d])
     assert "layout" in d["issues"]
 

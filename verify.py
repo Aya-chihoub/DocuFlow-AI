@@ -45,7 +45,7 @@ def verify(docs):
         checks = []
 
         def flag(key, msg, query, issues=issues):
-            issues[key] = dict(reason=msg, policy=retrieve(query))
+            issues[key] = {"reason": msg, "policy": retrieve(query)}
 
         peers = [x for x in groups.get(norm(f["po"]), []) if x is not d]
         d["links"] = [x["id"] for x in peers]

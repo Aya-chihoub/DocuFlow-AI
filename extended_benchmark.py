@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import httpx
+
 from business_benchmark import DATA, sources
 from engine import ocr, parse, read
 from real_benchmark import CACHE, metrics, normalize
@@ -89,12 +90,12 @@ def samples(download, refresh):
                 "simplified development" if i < 16 else "simplified check",
                 "Invoice",
                 recognize(raw, refresh),
-                dict(
-                    supplier=label["company"],
-                    tax=label["iva_amount"],
-                    total=label["total"],
-                    date=label["date"],
-                ),
+                {
+                    "supplier": label["company"],
+                    "tax": label["iva_amount"],
+                    "total": label["total"],
+                    "date": label["date"],
+                },
             )
     for row, raw in modern(download):
         kind = {
@@ -106,19 +107,19 @@ def samples(download, refresh):
         fields = {}
         if "labels" in row and kind == "Delivery Note":
             label = json.loads(row["labels"])
-            fields = dict(
-                supplier=label["supplier_name"],
-                number=label["delivery_note_number"],
-                po=label["po_number"],
-                date=label["date"],
-            )
+            fields = {
+                "supplier": label["supplier_name"],
+                "number": label["delivery_note_number"],
+                "po": label["po_number"],
+                "date": label["date"],
+            }
         elif "labels" in row:
             label = json.loads(row["labels"])
-            fields = dict(
-                supplier=label.get("vendor_name", label.get("supplier_name")),
-                tax=label["tax_amount"],
-                total=label["total_amount"],
-            )
+            fields = {
+                "supplier": label.get("vendor_name", label.get("supplier_name")),
+                "tax": label["tax_amount"],
+                "total": label["total_amount"],
+            }
         yield (
             "stamped" if fields else "classification",
             kind,
@@ -136,7 +137,7 @@ def comparison(data, enhanced):
             f = {"kind": "Unknown"}
         g = groups.setdefault(
             source + " / " + kind,
-            dict(documents=0, classified=0, predicted={}, slots={}),
+            {"documents": 0, "classified": 0, "predicted": {}, "slots": {}},
         )
         g["documents"] += 1
         g["classified"] += int(f["kind"] == kind)

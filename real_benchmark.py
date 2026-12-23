@@ -85,15 +85,16 @@ def prepare(dev_only=False, refresh=False):
                 try:
                     im = read(raw)[0][0]
                     lines = ocr(im, 1)
-                except Exception as exc:
+                # Count every failed input in the benchmark, including decoder errors.
+                except Exception as exc:  # noqa: BLE001
                     lines = []
                     error = type(exc).__name__
-                record = dict(
-                    lines=lines,
-                    ms=round(1000 * (time.perf_counter() - start)),
-                    error=error,
-                    digest=hashlib.sha256(raw).hexdigest(),
-                )
+                record = {
+                    "lines": lines,
+                    "ms": round(1000 * (time.perf_counter() - start)),
+                    "error": error,
+                    "digest": hashlib.sha256(raw).hexdigest(),
+                }
                 dest.write_text(json.dumps(record))
                 print(k, i, record["ms"], error, flush=True)
 
@@ -145,14 +146,14 @@ def metrics(cases):
     n = len(cases)
     p = sum(pred is not None for pred, ref in cases)
     hit = sum(pred == ref for pred, ref in cases)
-    return dict(
-        labeled=n,
-        predicted=p,
-        correct=hit,
-        precision=hit / p if p else None,
-        recall=hit / n if n else None,
-        f1=2 * hit / (p + n) if n else None,
-    )
+    return {
+        "labeled": n,
+        "predicted": p,
+        "correct": hit,
+        "precision": hit / p if p else None,
+        "recall": hit / n if n else None,
+        "f1": 2 * hit / (p + n) if n else None,
+    }
 
 
 def evaluate(k, dev):
@@ -170,13 +171,13 @@ def evaluate(k, dev):
         else set()
     )
     ref = [truth(k, rows[i]) for i in ids]
-    out = dict(
-        documents=len(ids),
-        unique_images=len(set(hashes)),
-        also_in_development=sum(h in seen for h in hashes),
-        input_or_ocr_errors=sum(bool(d["error"]) for d in data),
-        no_text=sum(not d["lines"] for d in data),
-    )
+    out = {
+        "documents": len(ids),
+        "unique_images": len(set(hashes)),
+        "also_in_development": sum(h in seen for h in hashes),
+        "input_or_ocr_errors": sum(bool(d["error"]) for d in data),
+        "no_text": sum(not d["lines"] for d in data),
+    }
     if k == "sroie":
         vendors = [normalize("supplier", r["supplier"]) for r in ref]
         development = {
@@ -209,7 +210,7 @@ def evaluate(k, dev):
             fields[key] = dict(
                 metrics(labeled.values()), predictions_without_label=extra
             )
-        out[name] = dict(fields=fields, micro=metrics(pairs[name].values()))
+        out[name] = {"fields": fields, "micro": metrics(pairs[name].values())}
     old, new = pairs.values()
     if k == "sroie" and not dev:
         out["unseen_vendor_micro"] = {
@@ -258,7 +259,7 @@ def supplier_check(holdout=False):
             pairs.append(pair)
             if company(i) not in vendors:
                 unseen.append(pair)
-        results[label] = dict(all=metrics(pairs), unseen_vendor=metrics(unseen))
+        results[label] = {"all": metrics(pairs), "unseen_vendor": metrics(unseen)}
     return results
 
 

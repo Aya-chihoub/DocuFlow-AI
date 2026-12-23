@@ -2,12 +2,13 @@ import io
 import struct
 import zlib
 
-import app
-import engine
 import pymupdf as pdf
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
+
+import app
+import engine
 from real_benchmark import SUPPLIER_CHECK, SUPPLIER_HOLDOUT, selected
 
 

@@ -7,14 +7,15 @@ import secrets
 import sqlite3
 import threading
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-from engine import MAX_BYTES, Fields, LimitError, process
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, Response
-from fixtures import ROOT, SAMPLES, generate
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from engine import MAX_BYTES, Fields, LimitError, process
+from fixtures import ROOT, SAMPLES, generate
 from verify import verify
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -27,7 +28,7 @@ lock = threading.Lock()
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def transact(add=None, edit=None):
@@ -97,16 +98,17 @@ async def guard(req: Request, next):
 
 @app.get("/docs")
 def docs():
-    return dict(
-        rows=transact(),
-        results=json.loads((ROOT / "results.json").read_text()),
-        real=json.loads((ROOT / "real_results.json").read_text()),
-        extended=json.loads((ROOT / "extended_results.json").read_text()),
-        business=json.loads((ROOT / "business_results.json").read_text())
+    return {
+        "rows": transact(),
+        "results": json.loads((ROOT / "results.json").read_text()),
+        "real": json.loads((ROOT / "real_results.json").read_text()),
+        "extended": json.loads((ROOT / "extended_results.json").read_text()),
+        "business": json.loads((ROOT / "business_results.json").read_text())
         if (ROOT / "business_results.json").exists()
         else {},
-        vision=os.getenv("ENABLE_VISION") == "1" and bool(os.getenv("OPENAI_API_KEY")),
-    )
+        "vision": os.getenv("ENABLE_VISION") == "1"
+        and bool(os.getenv("OPENAI_API_KEY")),
+    }
 
 
 @app.get("/preview/{i}")
@@ -142,7 +144,8 @@ def ingest(files):
             data = [process(raw, name) for raw, name in files]
         except LimitError as exc:
             raise HTTPException(413, str(exc)) from None
-        except Exception:
+        # Decoder errors can contain details from the uploaded file.
+        except Exception:  # noqa: BLE001
             raise HTTPException(
                 422,
                 "Unreadable file. Use a valid PNG, JPEG or unlocked PDF up to four pages.",

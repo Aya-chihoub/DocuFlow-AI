@@ -12,7 +12,7 @@ PT_TITLE = re.compile(
 )
 DELIVERY = re.compile(
     r"^(?:(?:GOODS|MATERIAL|SALES|STOCK|PRODUCT|CUSTOMER)?DELIVERY(?:NOTE|CHALLAN|DOCKET|SLIP)|DESPATCHADVICE|DISPATCHNOTE|PACKINGSLIP|GUIADEREMESSA|GUIADETRANSPORTE|ALBARAN)",
-    re.I,
+    re.IGNORECASE,
 )
 INVOICE = re.compile(
     r"^(?:COMMERCIAL|VAT|SALES|TAX|SIMPLIFIED)?INV[O0][I1]CE(?:NO|NUMBER|#|\d|$)"
@@ -160,8 +160,12 @@ def enrich(lines, f):
     if kind in ("Delivery Note", "Invoice") and rows and not explicit:
         _, first, src = rows[0]
         if (
-            re.search(r"(?:LTD|LIMITED|GMBH|LLP|INC|PLC|CORP|LLC)\.?$", first, re.I)
-            and not re.search(r"[\d:@]|CUSTOMER|BUYER|SHIP TO|BILL TO", first, re.I)
+            re.search(
+                r"(?:LTD|LIMITED|GMBH|LLP|INC|PLC|CORP|LLC)\.?$", first, re.IGNORECASE
+            )
+            and not re.search(
+                r"[\d:@]|CUSTOMER|BUYER|SHIP TO|BILL TO", first, re.IGNORECASE
+            )
             and len(first) <= 100
         ):
             # Ignore a separate initial badge only when it matches the wordmark.
@@ -183,7 +187,9 @@ def enrich(lines, f):
                 ),
             ):
                 m = re.match(
-                    pattern + r"\s*[:#-]?\s*([A-Z0-9/-]{3,40})(?:\s|$)", s, re.I
+                    pattern + r"\s*[:#-]?\s*([A-Z0-9/-]{3,40})(?:\s|$)",
+                    s,
+                    re.IGNORECASE,
                 )
                 if m and any(c.isdigit() for c in m[1]) and not f[key]:
                     offers.setdefault(key, (m[1], src))

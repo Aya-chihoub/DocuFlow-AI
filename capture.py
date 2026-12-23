@@ -6,10 +6,11 @@ import tempfile
 import threading
 from pathlib import Path
 
-import app
 import uvicorn
 from PIL import Image
 from playwright.sync_api import sync_playwright
+
+import app
 
 out = Path("docs")
 out.mkdir(exist_ok=True)

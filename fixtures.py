@@ -21,23 +21,23 @@ def generate():
             vendor = ["Atlas Paper", "Cedar Works", "Delta Supply"][i % 3]
             qty = i + 2 + int(j == 1 and i in (3, 10))
             rows = [
-                dict(item="Binders", qty=qty, price=12.5),
-                dict(item="Folders", qty=4, price=5.0),
+                {"item": "Binders", "qty": qty, "price": 12.5},
+                {"item": "Folders", "qty": 4, "price": 5.0},
             ]
             subtotal = qty * 12.5 + 20
             tax = subtotal / 10
             total = subtotal + tax + (17 if j == 2 and i in (2, 9) else 0)
             date = None if j == 2 and i in (4, 11) else f"2026-03-{i + j:02}"
-            fields = dict(
-                kind=kind,
-                number=ref,
-                po=po,
-                supplier=vendor,
-                date=date,
-                items=rows,
-                tax=tax,
-                total=total,
-            )
+            fields = {
+                "kind": kind,
+                "number": ref,
+                "po": po,
+                "supplier": vendor,
+                "date": date,
+                "items": rows,
+                "tax": tax,
+                "total": total,
+            }
             lines = []
             doc = pdf.open()
             page = doc.new_page(width=480, height=560)
@@ -101,13 +101,13 @@ def generate():
             if i in (2, 9) and j == 2:
                 problems.append("total")
             truth.append(
-                dict(
-                    file=path.name,
-                    style=style,
-                    fields=fields,
-                    text=" ".join(lines),
-                    issues=problems,
-                )
+                {
+                    "file": path.name,
+                    "style": style,
+                    "fields": fields,
+                    "text": " ".join(lines),
+                    "issues": problems,
+                }
             )
             if i in (1, 8) and j == 2:
                 copy = SAMPLES / ("copy-" + path.name)

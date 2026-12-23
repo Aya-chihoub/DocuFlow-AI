@@ -5,7 +5,20 @@ import unicodedata
 from datetime import date
 from decimal import Decimal
 
-MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+MONTHS = [
+    "JAN",
+    "FEB",
+    "MAR",
+    "APR",
+    "MAY",
+    "JUN",
+    "JUL",
+    "AUG",
+    "SEP",
+    "OCT",
+    "NOV",
+    "DEC",
+]
 DATE = re.compile(
     r"(?<!\d)(?:(?P<iso>(?:19|20)\d{2})[-/.](?P<m>\d{1,2})[-/.](?P<d>\d{2})"
     r"|(?P<day>\d{1,2})(?:\s*[-/.]\s*(?P<num>\d{1,2})\s*[-/.]\s*"
@@ -84,11 +97,11 @@ def compact(line):
 
 LEGAL = re.compile(
     r"(?:SDN\.?\s*BHD|BERHAD|S/B|BHD|PTE\.? LTD|LTD|LIMITED|LLC|INC|ENTERPRISE|TRADING|PETROLEUM|SDN|LDA)\.?\s*$",
-    re.I,
+    re.IGNORECASE,
 )
 ADDRESS = re.compile(
     r"JALAN|JLN\b|^TAMAN|^BANDAR|INDUSTRIAL\s*PARK|SHOPPING\s*CENTRE|POSTCODE|STREET\b|^LOT|GST\s*(?:ID|REG)|\bFAX|^WWW|^TEL|^ADDRESS|^TAX ID|^SUPPLIER (?:ID|NO|CODE|NUMBER)|^DELIVER TO|^SHIP TO|^BILL TO",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -101,7 +114,7 @@ def supplier_candidate(rows, kind):
         role = re.match(
             r"^(?:(?:supplier|vendor|seller|merchant|from|fornecedor)(?:\s+name)?\s*[:：]\s*|please\s*receive\s*from\s+)(.*)$",
             s,
-            re.I,
+            re.IGNORECASE,
         )
         link = src
         if role:
@@ -112,7 +125,7 @@ def supplier_candidate(rows, kind):
             s = re.split(
                 r"\s*(?:P\.?\s*O\.?\s*(?:No\.?:|Number)|\s+(?:P\.?\s*O\.?\s*No|Date|Address|TIN|Tel)\b)",
                 s,
-                flags=re.I,
+                flags=re.IGNORECASE,
             )[0]
         elif i >= 8 or kind == "Purchase Order":
             continue
@@ -120,21 +133,28 @@ def supplier_candidate(rows, kind):
             r"\s*\(\s*(?:(?:ROC|REG|CO)\.?\s*(?:NO\.?)?\s*:?\s*)?\d{4,}[-\w/ ]*\)\s*$",
             "",
             s,
-            flags=re.I,
+            flags=re.IGNORECASE,
         ).strip(" -*")
         if s.startswith("(") and s.endswith(")") and LEGAL.search(s[1:-1]):
             s = s[1:-1]
         # Restrict OCR repairs to known company designators.
-        s = re.sub(r"S[O0I]N\.?\s+BHD\.?$|SDN\.?\s*[F]HD\.?$", "SDN BHD", s, flags=re.I)
-        s = re.sub(r"C0\.(?=\s*\(M\))", "CO.", s, flags=re.I)
-        s = re.sub(r"ENTERPR[T1]SE$", "ENTERPRISE", s, flags=re.I)
-        s = re.sub(r"(SDN\.?\s*BHD\.?)\s+TOT[A-Z]*$", r"\1", s, flags=re.I)
+        s = re.sub(
+            r"S[O0I]N\.?\s+BHD\.?$|SDN\.?\s*[F]HD\.?$",
+            "SDN BHD",
+            s,
+            flags=re.IGNORECASE,
+        )
+        s = re.sub(r"C0\.(?=\s*\(M\))", "CO.", s, flags=re.IGNORECASE)
+        s = re.sub(r"ENTERPR[T1]SE$", "ENTERPRISE", s, flags=re.IGNORECASE)
+        s = re.sub(r"(SDN\.?\s*BHD\.?)\s+TOT[A-Z]*$", r"\1", s, flags=re.IGNORECASE)
         if (
             len(s) > 120
             or len(re.findall(r"[^\W\d_]", s)) < 3
             or ADDRESS.search(s)
             or re.search(
-                r"[@:<>]|\d{4}|\d[.,]\d{2,3}\b|IGNORE PREVIOUS|INSTRUCTION", s, re.I
+                r"[@:<>]|\d{4}|\d[.,]\d{2,3}\b|IGNORE PREVIOUS|INSTRUCTION",
+                s,
+                re.IGNORECASE,
             )
             or calendar_value(s.upper())
         ):
@@ -156,13 +176,13 @@ def supplier_candidate(rows, kind):
             _, prev, prev_src = header[pos - 1]
             if (
                 not prefix
-                or re.fullmatch(r"CO\.?\s*\(M\)", prefix, re.I)
+                or re.fullmatch(r"CO\.?\s*\(M\)", prefix, re.IGNORECASE)
                 or (
                     not re.search(r"\s", prev)
                     and prev.isupper()
                     and not re.search(r"\s", prefix)
                     and len(prev) > 9
-                    and re.search(r"SDN", name, re.I)
+                    and re.search(r"SDN", name, re.IGNORECASE)
                     and not LEGAL.search(prev)
                 )
             ):
@@ -186,7 +206,7 @@ def supplier_candidate(rows, kind):
                 or re.search(
                     r"\b(?:SUPPLY|HARDWARE|SERVICES|MARKET|INDUSTRIES|RESTAURANT|STORE|CAFE)\b",
                     name,
-                    re.I,
+                    re.IGNORECASE,
                 )
             )
         ):
@@ -231,24 +251,26 @@ def alternatives(lines, base, *, previous=False):
         )
         if m and any(c.isdigit() for c in m[1]):
             offer("number", m[1], 1, src)
-        if previous and (
-            page == 1
-            and i < 8
-            and len(s) <= 120
-            and len(re.findall("[A-Z]", upper)) >= 4
-            and not dt
-            and not re.search(
-                r"[@:<>]|\d{4}|\d[.,]\d{2,3}\b|IGNORE PREVIOUS|INSTRUCTION", upper
+        if (
+            previous
+            and (
+                page == 1
+                and i < 8
+                and len(s) <= 120
+                and len(re.findall("[A-Z]", upper)) >= 4
+                and not dt
+                and not re.search(
+                    r"[@:<>]|\d{4}|\d[.,]\d{2,3}\b|IGNORE PREVIOUS|INSTRUCTION", upper
+                )
+            )
+            and (
+                COMPANY.search(upper)
+                or (i < 3 and not HEADER.search(upper) and not re.match(r"^\d", upper))
             )
         ):
-            if COMPANY.search(upper) or (
-                i < 3 and not HEADER.search(upper) and not re.match(r"^\d", upper)
-            ):
-                name = re.split(r"\s*\(\s*\d{4,}", s)[0].strip(" *")
-                if name:
-                    offer(
-                        "supplier", name, (20 if COMPANY.search(upper) else 10) - i, src
-                    )
+            name = re.split(r"\s*\(\s*\d{4,}", s)[0].strip(" *")
+            if name:
+                offer("supplier", name, (20 if COMPANY.search(upper) else 10) - i, src)
 
         for split in (False, True):
             source = src

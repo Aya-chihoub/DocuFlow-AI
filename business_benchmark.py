@@ -9,6 +9,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import httpx
+
 from engine import process
 from real_benchmark import CACHE, metrics, normalize
 from verify import verify
@@ -53,12 +54,12 @@ def sources(download, *, archives_only=False):
 
 def cases():
     for n, (s, d) in NOTES.items():
-        yield "Delivery Note", (DATA / n).read_bytes(), dict(supplier=s, date=d)
+        yield "Delivery Note", (DATA / n).read_bytes(), {"supplier": s, "date": d}
     for n, (s, d, t) in ORDERS.items():
         yield (
             "Purchase Order",
             (DATA / n).read_bytes(),
-            dict(supplier=s, date=d, total=t),
+            {"supplier": s, "date": d, "total": t},
         )
     with ZipFile(DATA / "0.zip") as images, ZipFile(DATA / "1.zip") as annotations:
         for name in sorted(annotations.namelist()):
@@ -73,12 +74,12 @@ def cases():
             yield (
                 "Invoice",
                 raw,
-                dict(
-                    supplier=r["company"],
-                    date=r["date"],
-                    total=r["total"],
-                    tax=r["iva_amount"],
-                ),
+                {
+                    "supplier": r["company"],
+                    "date": r["date"],
+                    "total": r["total"],
+                    "tax": r["iva_amount"],
+                },
             )
 
 
@@ -90,7 +91,9 @@ def run():
         doc["id"] = i
         verify([doc])
         f = doc["fields"]
-        g = groups.setdefault(kind, dict(documents=0, classified=0, review=0, slots={}))
+        g = groups.setdefault(
+            kind, {"documents": 0, "classified": 0, "review": 0, "slots": {}}
+        )
         g["documents"] += 1
         g["classified"] += int(f["kind"] == kind)
         g["review"] += int(doc["status"] == "Review")
